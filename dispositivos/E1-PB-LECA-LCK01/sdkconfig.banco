@@ -1,0 +1,4 @@
+# SOLO BANCO: habilita la orden remota "abrir" para las pruebas. Nunca en una placa instalada.
+CONFIG_LOCKER_ABRIR_REMOTO=y
+# SOLO BANCO: el comando prueba_reinicio (reinicio por software o por watchdog).
+CONFIG_LOCKER_PRUEBAS_BANCO=y
