@@ -1,0 +1,2 @@
+# Prueba 2: alta y aula (14/12/2026 ~20:14). El profe asignó la placa en AURA; la hoja pasó a modo aula.
+I (54244) NODO_MESH: Conectada a <concentrador> - capa 3 - MODO AULA (todo pasa por el concentrador)

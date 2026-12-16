@@ -18,10 +18,12 @@ en el repo del grupo, `mccv-edge`); la Pi le pasa el estado a esta hoja por UART
 publica por la mesh. Una Pi sin cámara confiable, o desconectada, no genera datos falsos: la
 hoja avisa con la alerta `sensor`.
 
-**Privacidad:** la Pi procesa cada imagen en memoria y la descarta. No guarda imágenes ni video, y
-no los transmite: lo único que sale de la Pi es la línea `P1`/`P0`/`U` hacia esta hoja, y de la
-hoja a AURA solo `presencia` y `conf_pct`. En el aula hay un cartel que avisa que hay una cámara
-que detecta presencia sin grabar.
+**Privacidad.** En la instalación del aula, la Pi procesa los cuadros en memoria con la
+vista previa desactivada (`PREVIEW_ENABLED=0`). No guarda ni transmite imágenes o video. La
+línea UART lleva el estado de presencia y el puntaje cuando corresponde. Durante pruebas de
+banco se puede habilitar `/preview`. En ese modo el core conserva en RAM el JPEG del último
+cuadro analizado y lo sirve por HTTP local sin escribirlo en disco. El cartel del aula avisa
+que la cámara detecta presencia sin grabar ni transmitir imágenes.
 
 ## Hardware
 
