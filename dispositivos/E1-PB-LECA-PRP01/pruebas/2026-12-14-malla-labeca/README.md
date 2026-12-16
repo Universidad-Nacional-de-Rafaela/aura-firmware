@@ -4,7 +4,7 @@ Grupo de IC4 2026 (@MatiLang1, @AndresFranco1). Con la cátedra (@mwanzenried).
 
 Primera prueba de la hoja de presencia en la malla real. La Raspberry Pi 4 con la cámara detecta
 personas y le manda a la hoja una línea por UART (`P1 72`, `P0`, `U`). La hoja la publica por la
-malla del LabECA hasta AURA. Se usó el código de este PR (commit `56e45f4`, `PROJECT_VER` 1.0.0).
+malla del LabECA hasta AURA. Se usó el código del #60 (commit `56e45f4`, `PROJECT_VER` 1.0.0).
 
 **Resultado: ✅ la hoja entró a la malla, la cátedra le hizo el alta y le asignó el aula, y las
 mediciones llegaron a AURA.**
@@ -99,9 +99,13 @@ I (54244) NODO_MESH: Conectada a <concentrador> - capa 3 - MODO AULA (todo pasa 
 2. **El monitor solo muestra los cambios.** La Pi repite la línea cada 5 s, pero la hoja imprime
    `Pi: ...` solo cuando el estado cambia, y las alertas no se imprimen. Sin acceso al tablero de AURA,
    la forma de verificar desde el grupo es la línea `AURA confirmó ...`.
-3. **La hoja se reinició al pasar a modo aula.** Después del alta, el contador del monitor volvió a
-   cero y la hoja se reconectó por el concentrador a los 54 s. No generó datos falsos y siguió
-   publicando.
+3. **Los reinicios de la hoja durante la sesión fueron manuales, no del firmware.** En la sesión
+   apretamos el botón RST de la C3 varias veces. Por eso el contador del monitor vuelve a cero entre las capturas
+   (en `03` marca 61 s a las ~19:58, y en `04` marca 54 s a las ~20:14). La línea de modo aula de
+   `04` es la reconexión después de uno de esos reinicios, no un efecto del alta: asignar el aula
+   solo desconecta la hoja para que vuelva a elegir padre (`aula_cambiar()` en `nodo_mesh.c`). No
+   guardamos la línea `rst:0x...` de esos arranques. En los reinicios no hubo datos falsos y la hoja
+   siguió publicando.
 
 ## Lo que no se probó
 
@@ -114,6 +118,6 @@ I (54244) NODO_MESH: Conectada a <concentrador> - capa 3 - MODO AULA (todo pasa 
 
 ## Conclusión
 
-La hoja con el código de este PR funciona en la malla de la cátedra. Entra sola, AURA la detecta y
+La hoja con el código del #60 funciona en la malla de la cátedra. Entra sola, AURA la detecta y
 la cátedra la da de alta, y publica `presencia` 1 y 0 con el retardo de ausencia esperado, sin
-perder mediciones. Queda en condiciones de mergearse.
+perder mediciones.
