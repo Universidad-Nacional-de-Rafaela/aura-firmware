@@ -1,0 +1,14 @@
+# Pruebas 3 y 4 + 9: presencia, ausencia con retardo, confirmación de AURA (14/12/2026 ~19:58-20:00, monitor de la hoja)
+I (61818)  PRESENCIA: Pi: P0
+I (91878)  NODO_MESH: Medición guardada {"presencia":0}, en cola 1          <- 30,06 s después del P0 (delay_off_s = 30)
+I (92098)  NODO_MESH: AURA confirmó 84cb0702-..., quedan 0                  <- 0,22 s
+I (93818)  PRESENCIA: Pi: P1 46
+I (93878)  NODO_MESH: Medición guardada {"presencia":1,"conf_pct":46}, en cola 1   <- 0,06 s (inmediato)
+I (94098)  NODO_MESH: AURA confirmó 8c5c776c-..., quedan 0
+I (139868) PRESENCIA: Pi: P0
+I (169878) NODO_MESH: Medición guardada {"presencia":0}, en cola 1          <- 30,01 s
+I (170098) NODO_MESH: AURA confirmó 2b337f31-..., quedan 0
+I (195828) PRESENCIA: Pi: P1 65
+I (195878) NODO_MESH: Medición guardada {"presencia":1,"conf_pct":65}, en cola 1
+I (197348) NODO_MESH: AURA confirmó edfd370d-..., quedan 0
+# 4 mediciones guardadas, 4 confirmadas por AURA, cola siempre vuelve a 0.

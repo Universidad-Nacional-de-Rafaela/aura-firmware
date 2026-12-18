@@ -1,0 +1,8 @@
+# Prueba 1: entrada a la malla del LabECA (14/12/2026 19:36, hora Córdoba). MAC tapadas para el informe.
+I (817) NODO_MESH: Sin aula: busco la raíz o un concentrador
+I (8627) NODO_MESH: Padre elegido (SIN AULA, envío directo): <raíz> capa 1, canal 6, RSSI -69
+W (8637) NODO_MESH: Este IDF rechaza MESH_LEAF en set_parent: se usa MESH_NODE con el AP silenciado
+I (8827) mesh: [wifi]disconnected reason:201(), continuous:1/max:12  (4 reintentos)
+I (9407) wifi:connected with ESPM_xxxx, aid = 2, channel 6, 40U
+I (9447) NODO_MESH: Conectada a <raíz> - capa 2 - envío directo a la raíz
+I (10987) NODO_MESH: Hora recibida: las mediciones ya salen con ts
